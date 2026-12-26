@@ -1,5 +1,5 @@
 // ---------- живая речь: записи нейросетевых голосов, губы двигаются по громкости ----------
-const VX=(()=>{const V={helper:0,alla:4,marina:3,lena:2,liza:0,kuka:4,roksana:3,lina:2,daud:1,umar:1,mahti:8,ruslan:7,volk:9,imran:5,installer:9,m1:6,m2:6,suit:7,groom:5,w1:2,w2:4,w3:0,bride:2,vika:0,asya:0,temir:5,kid1:1,amal:1,sham:6,uchi:7,cop:5,alan:8};
+const VX=(()=>{const V={helper:0,alla:4,marina:3,lena:2,liza:0,kuka:4,roksana:3,lina:2,daud:1,umar:1,mahti:8,ruslan:7,volk:9,imran:5,installer:9,m1:6,m2:6,suit:7,groom:5,w1:2,w2:4,w3:0,bride:2,vika:0,asya:0,temir:5,kid1:1,amal:1,sham:6,uchi:7,cop:5,alan:8,pm1:5,pm2:9,pm3:6,pm4:8,pm5:7,pw1:0,pw2:4,pw3:2,pw4:3,pw5:0,pk1:1,pk2:1,pk3:1,pk4:1};
  const norm=s=>s.toLowerCase().replace(/ё/g,'е').replace(/[^а-яa-z0-9]+/g,' ').trim(),split=t=>t.replace(/<[^>]+>/g,'').replace(/[«»„“"]/g,'').split(/(?<=[.!?…])\s+/).map(s=>s.trim()).filter(Boolean);
  const sid=(k,m)=>V[k]??(m?5:2),P={},log=[];let ac=null,an=null,buf=null,cur=0,src=null,who=null;
  const pack=i=>P[i]??=fetch('vox/'+i+'.json').then(r=>r.ok?r.json():{}).catch(()=>{P[i]=null;return{}});

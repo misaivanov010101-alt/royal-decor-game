@@ -19,7 +19,7 @@ const DEC={
 };
 const make=(k,v)=>{const g=new T.Group,b=new B,l=new B;DEC[k].f(b,l,g,v);if(b.any)g.add(b.mesh());if(l.p.length)g.add(l.mesh(GLOW,0));return g};
 const PAL=[{n:'Пудра и золото',f:'pink',cl:['#ecc9c0','#dcb0a6'],me:'#e0b04a',pod:'#f3e6df'},{n:'Белая классика',f:'white',cl:['#f4efe6','#e3dacb'],me:'#e0b04a',pod:'#f2eee6'},{n:'Бордо',f:'red',cl:['#6b1027','#4f0b1d'],me:'#e0b04a',pod:'#e9ddd2'},{n:'Лаванда и серебро',f:'lav',cl:['#d5cbe2','#bfb2d2'],me:'#d9d9dd',pod:'#efecf2'},{n:'Белая с эвкалиптом',f:'eu',cl:['#e6e8dc','#cdd3c0'],me:'#f6f4ee',pod:'#eeeee6'}];
-const dress=([k,a],q)=>{const p=PAL[q||0];return k=='podium'||k=='jali'?[k,p.pod]:k=='drape'?[k,p.cl]:k=='arch'?[k,[a,p.me]]:k=='garland'?[k,[a,p.f]]:k=='bouquet'||k=='balloons'||k=='cap'?[k,p.f]:[k,a]};
+let dress=([k,a],q)=>{const p=PAL[q||0];return k=='podium'||k=='jali'?[k,p.pod]:k=='drape'?[k,p.cl]:k=='arch'?[k,[a,p.me]]:k=='garland'?[k,[a,p.f]]:k=='bouquet'||k=='balloons'||k=='cap'?[k,p.f]:[k,a]};
 // ---------- авторские композиции ----------
 SUB.glass=std({roughness:.06,metalness:.05,transparent:true,opacity:.30,side:T.DoubleSide,depthWrite:false});SUB.glass.envMapIntensity=1.6;SUB.matte=std({roughness:.95,transparent:true,opacity:.80,side:T.DoubleSide});SUB.silver=std({roughness:.16,metalness:1});SUB.silver.envMapIntensity=1.5;
 const FABM={},fab=(c,o=1)=>FABM[c+o]??=new T.MeshStandardMaterial({color:lin(c).clone(),roughness:.5,side:T.DoubleSide,transparent:o<1,opacity:o});

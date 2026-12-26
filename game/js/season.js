@@ -22,7 +22,7 @@ k=smoothstep(.02,.3,n+.12)*up;
 #elif SNOW==3
 {vec2 c=abs(mod(vSp.xz+29.,58.)-29.);float e=min(c.x,c.y);float cr=max(c.x,c.y);float rut=smoothstep(.35,.9,abs(abs(e-3.1)-.0)*.8)*.5;k=smoothstep(5.0,7.3,e+n*1.6)*.95+smoothstep(.5,.86,n)*.34*rut+.05;if(e>7.6)k=.55+.45*smoothstep(.3,.6,n);}
 #elif SNOW==4
-k=(.28+.72*smoothstep(.42,.66,n))*up;
+k=(.10+.62*smoothstep(.56,.80,n))*up;
 #else
 k=vSp.y<.1?smoothstep(.55,.8,n)*.5*up:up*smoothstep(.0,.35,n+.18);
 #endif
