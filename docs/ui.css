@@ -1,0 +1,40 @@
+/* строгий вид: графит, тонкие линии, один золотой акцент */
+:root{--ink:#0e1013;--gl:#0f1216b8;--gl2:#14171cf2;--ln:#ffffff26;--gold:#cdb27a;--tx:#f1efe9;--mut:#a9a8a3;--sun:#cdb27a;--wine:#cdb27a;--red:#a8322f}
+body{color:var(--tx)}
+#hud{text-shadow:0 1px 3px #000c}#hud::before{content:'';position:absolute;left:0;right:0;top:0;height:150px;background:linear-gradient(#0c0f1399,#0c0f1300)}#hud>*{z-index:1}
+#map{border:1px solid #ffffff59;filter:saturate(.45) brightness(.86) contrast(1.08);box-shadow:0 0 0 4px #0f121680}
+#cash{font:500 21px/1 'Golos Text',sans-serif;color:var(--tx);font-variant-numeric:tabular-nums;letter-spacing:.01em}#cash small{font-weight:500;font-size:13px;color:var(--gold);margin-top:6px}
+#goal{font-weight:500;font-size:14px}#goal b{font-weight:500;background:linear-gradient(90deg,#0f1216d9,#0f121699);border-radius:3px;padding:8px 12px;border-left:2px solid var(--gold)}
+#say,#say.lg{font:500 17px/1.35 'Golos Text',sans-serif;top:27%;width:max-content;max-width:min(520px,84%);padding:9px 18px;background:linear-gradient(90deg,#0f121600,#0f1216cc 14%,#0f1216cc 86%,#0f121600);letter-spacing:.01em}
+#bar{height:3px;border-radius:0;background:#ffffff30}#bar i{border-radius:0;background:var(--gold)}
+#st{background:#0f1216a6;border-radius:3px;padding:5px 7px 7px;top:146px}#st b{font-weight:500;font-size:14px;letter-spacing:.06em;font-variant-numeric:tabular-nums}#st i{height:3px;border-radius:0;background:#ffffff26}#st u{border-radius:0}
+.b{background:var(--gl);box-shadow:inset 0 0 0 1px var(--ln);font-weight:500;font-size:12px;letter-spacing:.01em;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:background .15s,transform .1s}
+.b:active,.b.on{background:#cdb27a33;box-shadow:inset 0 0 0 1.5px var(--gold);transform:scale(.96)}
+#act,#act.sm{width:104px;height:104px;background:#12151ad9;color:var(--tx);font-size:14px;font-weight:500;box-shadow:inset 0 0 0 1.5px var(--gold),0 0 0 6px #12151a66;text-shadow:none}#act:active{background:var(--gold);color:var(--ink);transform:scale(.97);box-shadow:inset 0 0 0 1.5px var(--gold)}
+#rid{background:var(--gl)}#toy{background:var(--gl)}#hit_{background:#5a1a1acc;box-shadow:inset 0 0 0 1px #ffffff40;font-size:12px}#hit_:active{background:var(--red)}
+#stick{background:#0f121659;box-shadow:inset 0 0 0 1px var(--ln)}#stick i{background:#f1efe9cc;left:40px;top:40px;width:48px;height:48px}
+#sub{border-radius:3px;background:#0f1216d1;font-size:15px}#sub b{font-weight:500;color:var(--gold)}
+#wnt{font-size:22px;letter-spacing:5px;color:var(--tx)}
+#mic{left:36px;bottom:176px;width:64px;height:64px}#mic.on{background:#2f6b4acc;box-shadow:inset 0 0 0 2px #8fe0b0}
+#vol{position:absolute;left:112px;bottom:196px;padding:5px 11px;background:#0f1216d1;border-radius:3px;font-size:14px}
+#inv{position:absolute;pointer-events:auto;left:50%;top:18%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;width:max-content;max-width:92%;padding:10px 12px;background:var(--gl2);border-radius:4px;border-left:2px solid var(--gold);text-shadow:none}#inv b{font-weight:500}#inv button{min-height:44px;padding:0 14px;border-radius:3px;background:#ffffff14}#inv button:nth-of-type(1){background:var(--gold);color:var(--ink)}
+#ov.main{background:linear-gradient(180deg,#0e101340 0,#0e101300 26%,#0e101300 46%,#0e1013f0 88%)}
+#ov h1{font:400 clamp(40px,12vw,88px)/1 'Poiret One','Golos Text',sans-serif;letter-spacing:.06em;text-shadow:0 2px 24px #000a;text-transform:uppercase}
+#city{font:500 14px 'Golos Text',sans-serif;color:var(--gold);letter-spacing:.02em}#ov.main p{font-size:15px;color:#d9d7d1}
+#who span{font-weight:500}#who small{color:var(--mut)}#who button{background:none;color:var(--tx);box-shadow:inset 0 0 0 1px var(--ln);width:46px;height:46px}
+.go,#tg{border-radius:3px;background:var(--gold);color:var(--ink);font:500 17px 'Golos Text',sans-serif;box-shadow:none;min-width:250px;min-height:52px}.go:active{transform:none;box-shadow:none;opacity:.85}#tg{background:#12151a99;color:var(--tx);box-shadow:inset 0 0 0 1px var(--ln);margin-top:10px;font-size:15px}
+#nmi{border-radius:3px;background:#12151a99;color:var(--tx);box-shadow:inset 0 0 0 1px var(--ln);font-weight:500;width:186px}#nmi::placeholder{color:var(--mut)}#nmf button{border-radius:3px;background:none;color:var(--tx);box-shadow:inset 0 0 0 1px var(--ln)}
+#ov.dlg{background:linear-gradient(#0000 46%,#0e1013e6 78%)}.who b{font:500 20px 'Golos Text',sans-serif}.who span{color:var(--gold);font-size:14px}.ln{font-size:17px;line-height:1.4}
+.op{border-radius:3px;background:#1b1f25e6;color:var(--tx);font-weight:500;box-shadow:inset 0 0 0 1px #ffffff1c}.op.main{background:#1b1f25e6;color:var(--tx);box-shadow:inset 0 0 0 1px var(--gold),inset 3px 0 0 var(--gold)}.op:active{background:var(--gold);color:var(--ink)}
+#ov.sh{background:#0a0c0eb3;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}.sheet{background:var(--gl2);color:var(--tx);border-radius:4px;box-shadow:inset 0 0 0 1px #ffffff1a;padding:22px 18px 16px}.sheet h2{font:500 21px/1.2 'Golos Text',sans-serif;color:var(--tx)}.sheet>p,.sheet p{color:var(--mut)}.sheet .op{background:#ffffff0f;text-align:center}.sheet .op.main,.sheet .body .op.main{background:var(--gold);color:var(--ink);box-shadow:none}.sheet .body .op{background:#ffffff0f}
+.sheet h3{font-weight:500;color:var(--gold)}.sheet h4{font-weight:500;color:var(--mut)}
+.rw{border-color:#ffffff17;padding:12px 2px}.rw b{font-weight:500}.rw span{color:var(--mut)}.rw em{font-weight:500;color:var(--gold);font-variant-numeric:tabular-nums}.rw .no{color:#e58a7f;font-weight:500}button.rw:active{background:#ffffff0d}
+.mkb,.pm button{border-radius:3px;background:#ffffff14;color:var(--tx);font-weight:500}.mkb{box-shadow:inset 0 0 0 1px var(--gold)}.mkb:disabled{background:#ffffff0a;color:#7b7a76;box-shadow:none}
+.pal{border-color:#ffffff17;font-weight:500}.pal i{border-radius:2px}
+.tm{border-radius:2px;background:#ffffff14}.tm i{background:#5d8a68}.tm b{width:3px;border-radius:0;background:var(--tx)}
+#veil{background:#0e1013;font:400 30px/1.25 'Poiret One','Golos Text',sans-serif;letter-spacing:.03em}#veil small{color:var(--mut)}#load{background:#0e1013;font:400 24px 'Poiret One','Golos Text',sans-serif}
+#cd,.sheet input,#aq,.sheet textarea{border:1px solid #ffffff2b!important;border-radius:3px!important;background:#0b0d10!important;color:var(--tx)!important}label.cd{font-weight:500}#cd{font:500 24px 'Golos Text',sans-serif}#tc{display:block;width:100%;height:52px;margin-top:6px;padding:0 14px;font:500 18px 'Golos Text',sans-serif;letter-spacing:.06em}
+.ed{background:var(--gl2);color:var(--tx);border-radius:6px 6px 0 0;box-shadow:0 -1px 0 #ffffff1f}.edt button,.edr button,.edb button{border-radius:3px;background:#ffffff12;font-weight:500}.edt button.on,.edb .main{background:var(--gold);color:var(--ink)}.edr span,.edp span{color:var(--mut)}.edp b{font:500 19px 'Golos Text',sans-serif}.edi{color:#93c7a4}.edi.bad{color:#e58a7f;font-weight:500}
+.kd{font:500 23px 'Golos Text',sans-serif;letter-spacing:.1em;color:var(--gold)!important}.sheet summary{font-weight:500;color:var(--gold)}.qz{font-size:20px;font-weight:500}.op.yes{background:#3f6b4c!important}.op.no{background:#7a2a28!important}
+@media(max-height:480px){#mic{left:178px;bottom:36px}#vol{left:178px;bottom:108px}#ov h1{font-size:40px}#say,#say.lg{top:24%;font-size:16px;width:max-content;max-width:56%}}
+@media(min-width:700px){.go,#tg{min-width:280px}}
