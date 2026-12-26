@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>Royal Decor: игра</title>
+<meta name="claude:search" content="Трёхмерная игра с открытым городом про команду декораторов Royal Decor. Заказы и договоры, цветочный магазин, магазин ПВХ, склад с производством, найм людей, прокат машин, четыре региона. 3D open world tycoon, third person, driving, shops, production.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@500;700&family=Pacifico&family=Playfair+Display:wght@700&family=Unbounded:wght@700;900&display=swap">
+<style>
+:root{color-scheme:dark;--wine:#5c1231;--sun:#ffd24a;--paper:#fff6ee}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;background:#9db6cb}
+body{color:#fff;font:500 16px/1.35 'Golos Text',system-ui,sans-serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:none}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+[hidden]{display:none!important}
+h1,h2{font-family:Unbounded,sans-serif;font-weight:900;line-height:1.05;margin:0}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+#hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 2px 5px #0009}
+#map{position:absolute;left:12px;top:12px;width:124px;height:124px;border-radius:50%;border:3px solid #fff;background:#444;box-shadow:0 3px 12px #0006}
+#cash{position:absolute;right:14px;top:12px;font:700 22px Unbounded,sans-serif;color:var(--sun);text-align:right}
+#cash small{display:block;font:700 15px 'Golos Text',sans-serif;color:#fff;margin-top:3px}
+#goal{position:absolute;left:150px;right:14px;top:74px;font-weight:700;font-size:15px;text-align:right}#goal b{display:inline-block;background:#1c0b14b8;border-radius:14px;padding:7px 12px;text-align:left}#goal b:empty{display:none}
+#say{position:absolute;left:50%;top:32%;transform:translateX(-50%);font:900 clamp(22px,6vw,40px)/1.1 Unbounded,sans-serif;text-align:center;opacity:0;transition:opacity .35s;width:92%}
+#say.on{opacity:1}
+#bar{position:absolute;left:50%;bottom:214px;width:180px;height:10px;margin-left:-90px;border-radius:9px;background:#0007}
+#bar i{display:block;height:100%;width:0;background:var(--sun);border-radius:9px}
+.b{position:absolute;pointer-events:auto;border-radius:50%;background:#1c0b14a8;display:grid;place-items:center;font-weight:700;text-align:center;font-size:14px;line-height:1.1;box-shadow:inset 0 0 0 2px #fff6}
+.b:active,.b.on{background:var(--wine);box-shadow:inset 0 0 0 3px var(--sun)}
+#act{right:18px;bottom:30px;width:112px;height:112px;background:var(--sun);color:#3a0d1f;font-size:16px;padding:8px;box-shadow:0 5px 0 #b98d13;text-shadow:none}
+#act:active{transform:translateY(3px);box-shadow:0 2px 0 #b98d13}
+#run{right:144px;bottom:34px;width:70px;height:70px}
+#opt{right:26px;bottom:160px;width:58px;height:58px}
+#stick{position:absolute;left:26px;bottom:30px;width:128px;height:128px;border-radius:50%;background:#1c0b1466;box-shadow:inset 0 0 0 2px #fff6}
+#stick i{position:absolute;left:36px;top:36px;width:56px;height:56px;border-radius:50%;background:#fffc}
+#keys{position:absolute;left:14px;bottom:12px;font-size:14px}
+@media(pointer:fine){#stick{display:none}}@media(pointer:coarse){#keys{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+#ov{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:14px 14px calc(18px + env(safe-area-inset-bottom));text-align:center}
+#ov.main{background:linear-gradient(#5c123100 48%,#3a0a20ee 84%)}
+#ov h1{font-size:clamp(34px,10vw,72px);text-shadow:0 4px 0 var(--wine),0 10px 30px #0007}#ov.main p{max-width:460px;margin:10px 0 14px;text-shadow:0 1px 4px #0009}
+#city{font:700 19px 'Playfair Display',Georgia,serif;margin-top:8px;text-shadow:0 1px 5px #000a}
+#who{display:flex;align-items:center;gap:12px;margin:0 0 14px;font-weight:700;font-size:20px}#who span{width:190px}#who small{display:block;font-size:14px;font-weight:500;line-height:1.2}#who button{width:50px;height:50px;border-radius:50%;background:#fff;color:var(--wine);font-size:24px;font-weight:700}
+.go{min-height:56px;padding:0 38px;border-radius:30px;background:var(--sun);color:#3a0d1f;font:700 18px Unbounded,sans-serif;box-shadow:0 5px 0 #b98d13}.go:active{transform:translateY(3px);box-shadow:0 2px 0 #b98d13}
+#ov.dlg{background:linear-gradient(#0000 52%,#1a0710d9 80%)}.who{align-self:flex-start;max-width:560px;margin:0 auto;width:100%;text-align:left}.who b{font:900 22px Unbounded,sans-serif;margin-right:10px}.who span{color:#f3d9b8;font-size:15px}.ln{width:100%;max-width:560px;text-align:left;font-size:18px;margin:6px 0 12px;text-shadow:0 1px 4px #000}
+.ops{display:grid;gap:8px;width:100%;max-width:560px}.op{min-height:48px;padding:10px 16px;border-radius:12px;background:#fffffff2;color:#3a0d1f;font-weight:700;text-align:left}.op.main{background:var(--sun)}.op:active{background:#f3d9b8}
+#ov.sh{justify-content:center;background:#1a0710a6}.sheet{width:min(560px,100%);max-height:100%;display:flex;flex-direction:column;background:#fbf5ec;color:#2c1118;border-radius:20px;padding:20px 16px 16px;text-align:left}.sheet h2{font-size:23px;color:var(--wine)}.sheet>p{margin:8px 0 0;color:#5a3f45}.sheet .body{overflow:auto;margin:12px 0;touch-action:pan-y;-webkit-overflow-scrolling:touch}.sheet .ops{max-width:none}.sheet .op{background:#efe3d3;text-align:center}.sheet .op.main{background:var(--wine);color:#fff}
+.sheet h3{font:700 15px 'Golos Text',sans-serif;margin:14px 0 2px;color:var(--wine)}.sheet h4{font:700 14px 'Golos Text',sans-serif;margin:8px 0 0;color:#7a5a5f}
+.rw{display:grid;grid-template-columns:1fr auto;gap:1px 12px;align-items:center;width:100%;padding:11px 2px;border-bottom:1px solid #e4d5c2;text-align:left;color:inherit;background:none}.rw:last-child{border:0}.rw b{font-weight:700}.rw span{grid-column:1;font-size:14px;color:#6b5055;line-height:1.3}.rw em{grid-column:2;grid-row:1/3;font-style:normal;font-weight:700;color:var(--wine);white-space:nowrap}.rw u{text-decoration:none}.rw .no{color:#b3202a;font-weight:700}button.rw:disabled{opacity:.5}button.rw:active{background:#f3e6d4}
+.mkb{grid-column:2;min-height:44px;padding:6px 12px;border-radius:10px;background:var(--wine);color:#fff;font-weight:700;font-size:14px}.mkb:disabled{background:#d9cabb;color:#7a666a}.pm{grid-column:2;grid-row:1/3;display:flex;align-items:center;gap:4px}.pm button{width:44px;height:44px;border-radius:12px;background:#efe3d3;font-size:22px;font-weight:700}.pm em{min-width:26px;text-align:center}
+.pal{display:flex;align-items:center;gap:14px;width:100%;min-height:54px;padding:6px 4px;font-weight:700;text-align:left;border-bottom:1px solid #e4d5c2;color:inherit;background:none}.pal i{width:96px;height:42px;border-radius:9px;box-shadow:inset 0 0 0 1px #0002}
+.tm{position:relative;height:46px;border-radius:12px;background:#e6d6c3;margin:16px 0 6px;overflow:hidden}.tm i{position:absolute;top:0;bottom:0;background:#4f9a5f}.tm b{position:absolute;top:-2px;bottom:-2px;width:6px;margin-left:-3px;background:var(--wine);border-radius:3px}.sc{font-weight:700}
+#veil{position:fixed;inset:0;display:grid;place-items:center;background:#2a0b17;opacity:0;transition:opacity .35s;font:900 26px/1.2 Unbounded,sans-serif;text-align:center;padding:20px}#veil.on{opacity:1}#veil small{display:block;font:500 16px 'Golos Text',sans-serif;margin-top:10px;color:#f3d9b8}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .25s}#flash.on{opacity:1;transition:none}
+#load{position:fixed;inset:0;display:grid;place-items:center;background:linear-gradient(#5c1231,#2a0b17);font:900 22px Unbounded,sans-serif;text-align:center;padding:20px}
+#say.lg{font-size:clamp(17px,4.4vw,26px)}#tg{margin-top:14px;min-height:46px;font-size:15px;background:#fff;box-shadow:0 5px 0 #c9a9a0}#st{position:absolute;left:12px;top:144px;width:124px;text-align:center}#st b{font:700 15px 'Golos Text',sans-serif;display:block}#st i{display:block;height:7px;margin-top:5px;border-radius:5px;background:#0008;overflow:hidden}#st u{display:block;height:100%;border-radius:5px}label.cd{display:block;font-weight:700}#cd{display:block;width:100%;height:56px;margin-top:6px;border:2px solid #d9c4ab;border-radius:12px;background:#fff;color:#3a0d1f;font:700 26px Unbounded,sans-serif;letter-spacing:.2em;text-align:center}#cd:focus{outline:3px solid var(--sun)}#ord{right:26px;bottom:228px;width:58px;height:58px}#hlp{right:92px;bottom:160px;width:62px;height:62px;font-size:12px}#rid{right:162px;bottom:160px;width:66px;height:66px;font-size:12px;background:#2f6f8ec8}#crw{right:92px;bottom:228px;width:62px;height:62px;font-size:12px}#act.sm{font-size:13px}#goal.in{left:14px}#goal.in b{max-width:78vw}#map{background:#b9cf9f}
+#ov.edit{padding:0 0 env(safe-area-inset-bottom)}.ed{width:min(620px,100%);background:#fbf5ecf5;color:#2c1118;border-radius:18px 18px 0 0;padding:10px 12px 12px;text-align:left}.edt{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}.edt button{flex:none;min-height:44px;display:flex;align-items:center;gap:8px;padding:0 12px;border-radius:12px;background:#efe3d2;color:inherit;font-weight:700;font-size:14px}.edt button.on{background:var(--wine);color:#fff}.edt i{width:20px;height:20px;border-radius:50%;border:1px solid #0002}.edr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.edr div{display:grid;grid-template-columns:1fr 1fr;gap:4px;align-items:center;text-align:center}.edr span{font-size:14px;color:#7a5a5f;text-align:left}.edr b{font-size:14px;white-space:nowrap;text-align:right;grid-row:1;grid-column:2}.edr button{height:44px;border-radius:10px;background:#efe3d2;color:inherit;font-weight:700;font-size:20px}.edi{margin:8px 0 4px;font-size:15px;color:#2b6b45}.edi.bad{color:#b3202a;font-weight:700}.edp{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;margin-bottom:8px}.edp b{font:700 20px Unbounded,sans-serif}.edp span{font-size:14px;color:#6b4a50}.edb{display:grid;grid-template-columns:1fr 1fr 1fr 1.3fr;gap:6px}.edb button{min-height:48px;border-radius:12px;background:#efe3d2;color:inherit;font-weight:700;font-size:14px}.edb .main{background:var(--sun)}.edb button:disabled{opacity:.45}.vm{font-size:17px;line-height:1.4}.prj{border-radius:0;min-height:60px}
+.lk{margin-top:10px;min-height:44px;background:none;color:#fff;text-decoration:underline;font-size:15px}.sheet textarea{width:100%;margin:8px 0;padding:10px;border:1px solid #d9c4ab;border-radius:12px;background:#fff;color:#2c1118;font:16px/1.3 'Golos Text',sans-serif;resize:none;word-break:break-all}.sheet .body .op{width:100%;text-align:center;background:#efe3d2}.sheet .body .op.main{background:var(--sun);color:#3a0d1f}
+
+.sheet{overflow:auto;touch-action:pan-y}@media(max-height:480px){#ov.main p,#ov.main #city{display:none}#ov.main h1{font-size:34px;margin-bottom:8px}#ov.main #who{margin:0 0 8px}#ov.main #tg{margin-top:8px}.sheet{padding:12px 14px}.sheet .ops{grid-template-columns:1fr 1fr}.dlg .ops{grid-template-columns:1fr 1fr}#ov.dlg{padding-bottom:10px}#ord{bottom:auto;top:112px;right:26px}#say{top:22%}}
+.kd{margin:4px 0 12px;font:700 28px Unbounded,sans-serif;letter-spacing:.06em;color:var(--wine);user-select:text;-webkit-user-select:text}.qz{font-size:22px;font-weight:700;line-height:1.25;margin:14px 0}.qa{display:grid;gap:8px}.sheet details{margin:14px 0 4px}.sheet summary{min-height:40px;font-weight:700;color:var(--wine);cursor:pointer}.op.yes{background:#4f9a5f!important;color:#fff!important}.op.no{background:#b3202a!important;color:#fff!important}#aq{width:100%;max-width:560px;min-height:48px;margin:0 0 10px;padding:8px 14px;border:0;border-radius:12px;background:#fff;color:#2c1118;font:16px 'Golos Text',sans-serif}
+</style></head><body>
+<canvas id="c" aria-label="Трёхмерный город"></canvas>
+<div id="hud" hidden>
+ <canvas id="map" width="248" height="248"></canvas>
+ <div id="cash">0 ₽<small></small></div><div id="st"></div><div id="goal"><b></b></div><div id="say" role="status"></div><div id="bar" hidden><i></i></div>
+ <div id="stick"><i></i></div><div id="keys">WASD: идти и рулить, Shift: бег, E: действие, мышь: камера, H: сигнал</div>
+ <button class="b" id="run">Бег</button><button class="b" id="ord">Заказ</button><button class="b" id="hlp">Вызвать</button><button class="b" id="crw">Бригада</button><button class="b" id="rid" hidden></button><button class="b" id="opt">Меню</button><button class="b" id="act" hidden></button>
+</div>
+<div id="ov" hidden></div><div id="veil" hidden></div><div id="flash"></div>
+<div id="load"><div>Собираем город…</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>if(!window.THREE)document.querySelector('#load div').textContent='Не загрузилась 3D-графика. Проверь интернет и обнови страницу.'</script>
+<script src="js/base.js"></script><script src="js/people.js"></script><script src="js/cars.js"></script><script src="js/decor.js"></script><script src="js/world.js"></script><script src="js/portal.js"></script><script src="js/rooms.js"></script><script src="js/data.js"></script><script src="js/tools.js"></script><script src="js/places.js"></script><script src="js/town.js"></script><script src="js/coop.js"></script><script src="js/save.js"></script><script src="js/game.js"></script><script src="js/life.js"></script><script src="js/story.js"></script><script src="js/crew.js"></script><script src="js/speech.js"></script>
+</body></html>
