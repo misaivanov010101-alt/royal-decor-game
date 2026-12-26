@@ -1,7 +1,7 @@
 // ---------- живая флористика: головки цветов по форме, зелень между ними ----------
 const FLO={},LEA={},FK={rose:{n:'Розы',d:.125},peony:{n:'Пионы',d:.17},hydr:{n:'Гортензии',d:.2},orch:{n:'Орхидеи',d:.13}},LK={euc:{n:'Эвкалипт',l:.36},rus:{n:'Рускус',l:.34},fern:{n:'Папоротник',l:.4},gyp:{n:'Гипсофила',l:.3},pam:{n:'Пампас',l:.62}};
 const unb=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer};
-const loadT=(u,enc=1)=>new Promise((ok,no)=>new T.TextureLoader().load(u,t=>{if(enc)t.encoding=T.sRGBEncoding;t.anisotropy=8;t.flipY=false;ok(t)},undefined,no));
+const loadT=(u,enc=1)=>new Promise((ok,no)=>new T.TextureLoader().load(u+(window.BV||''),t=>{if(enc)t.encoding=T.sRGBEncoding;t.anisotropy=8;t.flipY=false;ok(t)},undefined,no));
 const petalM=(t,wh)=>{const m=new T.MeshStandardMaterial({map:t,roughness:.62,side:T.DoubleSide,envMapIntensity:.75});m.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying float vH;').replace('#include <begin_vertex>','#include <begin_vertex>\nvH=position.y;');s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying float vH;').replace('#include <normal_fragment_begin>','float faceDirection=1.;vec3 normal=normalize(vNormal);vec3 geometryNormal=normal;').replace('#include <map_fragment>','vec4 tC=mapTexelToLinear(texture2D(map,vUv));diffuseColor.a*=tC.a;').replace('#include <color_fragment>',`float mx=max(tC.r,max(tC.g,tC.b)),mn=min(tC.r,min(tC.g,tC.b)),gr=tC.g-max(tC.r,tC.b);float w=smoothstep(.05,.0,gr)*smoothstep(.02,.10,mx);float L=dot(tC.rgb,vec3(.3,.59,.11));vec3 pt=vec3(pow(L/${wh.toFixed(3)},1.05));
 #ifdef USE_COLOR
 vec3 vc=vColor;

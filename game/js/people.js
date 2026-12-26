@@ -2,7 +2,7 @@ const BLOB=(()=>{const c=document.createElement('canvas');c.width=c.height=64;co
 // ---------- люди: тела MakeHuman (CC0), свой скелет и походка ----------
 const WHO={};let KP,PAR;const BI=n=>KP.indexOf(n);
 const LQ=touch?1536:2048;
-const texOf=(u,mx)=>new Promise((ok,no)=>{const im=new Image;im.crossOrigin='anonymous';im.onload=()=>{let s=im;if(im.width>mx){s=document.createElement('canvas');s.width=mx;s.height=im.height*mx/im.width|0;s.getContext('2d').drawImage(im,0,0,s.width,s.height)}const t=new T.Texture(s);t.encoding=T.sRGBEncoding;t.flipY=false;t.anisotropy=touch?4:8;t.needsUpdate=true;ok(t)};im.onerror=()=>no(Error(u));im.src=u});
+const texOf=(u,mx)=>new Promise((ok,no)=>{const im=new Image;im.crossOrigin='anonymous';im.onload=()=>{let s=im;if(im.width>mx){s=document.createElement('canvas');s.width=mx;s.height=im.height*mx/im.width|0;s.getContext('2d').drawImage(im,0,0,s.width,s.height)}const t=new T.Texture(s);t.encoding=T.sRGBEncoding;t.flipY=false;t.anisotropy=touch?4:8;t.needsUpdate=true;ok(t)};im.onerror=()=>no(Error(u));im.src=u+(window.BV||'')});
 const b64buf=b=>{const t=atob(b),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);return u.buffer};
 // челюсть и веки: две добавочные кости головы, по ним двигаются губы и моргают глаза
 const FACE=(w,G,skipEye)=>{const m=w.fc?.mth||[0,w.nose[1]-.031,w.nose[2]-.02,.024,0],L=w.fc?.lid?.[1],hb=BI('Head'),jb=BI('Jaw'),lb=BI('Lids'),lc=w.b[lb],p=G.attributes.position,J=G.attributes.skinIndex,W=G.attributes.skinWeight,U=G.attributes.uv,sm=(a,b,x)=>{x=x<a?0:x>b?1:(x-a)/(b-a);return x*x*(3-2*x)},yn=w.b[BI('Neck')][1];
