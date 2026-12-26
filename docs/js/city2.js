@@ -4,9 +4,9 @@ const STX={'-4':'пр. Кулиева','-2':'ул. Тарчокова','-1':'п�
 const AREA={che:'Чегем',ken:'Кенже',bel:'Белая Речка',has:'Хасанья',vol2:'Вольный Аул',adi:'Адиюх',riv:'Река Нальчик',atp:'Атажукинский сад',atp2:'Атажукинский сад',park:'Атажукинский сад',lake:'Атажукинский сад',trek:'Озеро Трек',kur:'Курортное озеро',kan:'Канатная дорога',sos:'«Сосруко»',pan:'«Панорама» и «Куанч»',elb:'«Эльбрус», Дворец торжеств',gov:'Площадь Согласия',abh:'Площадь Абхазии',mar:'Площадь Марии',kab:'Кабардинская',yard:'Ридада Резиденс',hall:'Лашин Холл'};
 const NMAP=`ken wash che hall che giper auto riv vol2 vol2
 ken vest tns 0 square oaz rent riv vol2 vol2
-ken hosp mall 0 det abh kino riv vol2 gas
-0 school flat media gov kab bank riv vol2 0
-dudu 0 kengm ilife resp kab moda riv 0 adi
+ken hosp mall mart det abh kino riv vol2 gas
+0 school flat media gov kab bank riv vol2 sprt
+dudu boec kengm ilife resp kab moda riv 0 adi
 vol home keng red mar off yard riv tool adi
 prov apt star choco kofe burg mur riv base pvc
 bel bel park atp atp2 elb alan riv flor adi

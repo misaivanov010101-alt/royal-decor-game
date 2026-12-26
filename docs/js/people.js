@@ -26,7 +26,7 @@ const human=o=>{const w=WHO[o.k],g=new T.Group,bl=new T.Mesh(BLOBG,BLOB),bones=w
   for(const[s,S]of[['l','Left'],['r','Right']]){const A=w.A['a'+s],F=w.A['f'+s],a=B_(S+'Arm');a.quaternion.setFromEuler(P['a'+s].rotation).multiply(A);
    q1.setFromEuler(EU.set(P['f'+s].rotation.x,0,P['f'+s].rotation.z)).multiply(F);B_(S+'ForeArm').quaternion.copy(q2.copy(A).invert()).multiply(q1).multiply(A);
    const L=w.A['t'+s];B_(S+'UpLeg').quaternion.setFromEuler(P['t'+s].rotation).multiply(L);q2.copy(L).invert();q1.setFromEuler(EU.set(P['s'+s].rotation.x,0,0));B_(S+'Leg').quaternion.copy(q2).multiply(q1).multiply(L);q1.setFromEuler(EU.set(P['k'+s].rotation.x,0,0));B_(S+'Foot').quaternion.copy(q2).multiply(q1).multiply(L)}};
- g.bone=n=>B_(n);g.wh=w;g.scale.setScalar(o.h||1);return g};
+ g.bone=n=>B_(n);g.wh=w;g.kn=o.k;g.scale.setScalar(o.h||1);return g};
 // ---------- походка: стопа ставится на землю и держится до отрыва, шаг считается от измеренной скорости ----------
 const GT=w=>w.gt??=(()=>{const b=n=>w.b[BI(n)],d=(a,c)=>Math.hypot(a[0]-c[0],a[1]-c[1],a[2]-c[2]),u=b('LeftUpLeg'),k=b('LeftLeg'),f=b('LeftFoot');return{h:u[1],a:d(u,k),b:d(k,f),f:f[1]}})();
 const sst=(a,b,x)=>{x=x<a?0:x>b?1:(x-a)/(b-a);return x*x*(3-2*x)};
