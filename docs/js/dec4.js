@@ -1,5 +1,5 @@
 // ---------- панель ----------
-const CAT=[['flor','Цветы'],['arch','Арки и фон'],['plinth','Тумбы'],['floor','Пол и подиум'],['light','Свет'],['table','Столы'],['hang','Подвес']];
+const CAT=[['ours','Наши работы'],['flor','Цветы'],['arch','Арки и фон'],['plinth','Тумбы'],['floor','Пол и подиум'],['light','Свет'],['table','Столы'],['hang','Подвес']];
 let TAB='pre',CT='flor',FS_='k';const bot=$('#bot');const E1=(t,c,h='')=>`<${t} class="${c}">${h}</${t}>`;
 const sw=(L,cur,k)=>`<div class="sw">${L.map(([c,n])=>`<button style="--c:${c}" class="${c==cur?'on':''}" data-c="${k}|${c}" aria-label="${n}" title="${n}"></button>`).join('')}</div>`;
 const NAMES={w:'Ширина',h:'Высота',d:'Глубина',y:'Высота от пола',n:'Количество',s:'Размер',a:'Длина дуги',q:'Поворот по кругу',z:'Пышность'},UN={a:'°',q:'°',n:''};
