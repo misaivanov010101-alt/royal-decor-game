@@ -16,6 +16,6 @@ car=(f=>(c,van)=>{const ty=typeof van=='string'?van:van?'truck':['sedan','suv','
 const SIRG=(()=>{const g=new T.PlaneGeometry(1.5,1.5);g.keep=1;return g})();
 // близко полная модель, дальше упрощённая, совсем далеко не рисуем
 let carF=0;const carLod=t=>{const n=dlN();NIGHT.value=n;LAMPM.opacity=n*.95;for(const g of CARL)if(g.sir&&g.vis!==0){const on=g.on;for(let i=0;i<2;i++){const m=g.sir[i];m.visible=!!on&&(t*5|0)%2==i;if(m.visible)m.quaternion.copy(g.getWorldQuaternion(SQ).invert().multiply(cam.quaternion))}}if((carF=(carF+1)%7))return;const N=[60,48,40,28,20][ql],F_=[240,200,160,120,85][ql];for(const g of CARL){if(!g.parent){if((g.gn=(g.gn||0)+1)>90)CARL.delete(g);continue}g.gn=0;const[b,w,o,l]=g.lod,e=g.matrixWorld.elements,d=Math.hypot(e[12]-cam.position.x,e[14]-cam.position.z),q=d<(g.vis==0?N*1.12:N)?0:d<(g.vis<2?F_*1.06:F_)?1:2;l.visible=n>.05&&q<2;if(q==g.vis)continue;g.vis=q;b.visible=w.visible=q<2;b.geometry=q?o.bl:o.b;w.geometry=q?o.wl:o.w;b.castShadow=q==0;w.castShadow=false}};
-const SQ=new T.Quaternion;const dlN=()=>{const h=save.tm;return h<5.5||h>20.5?1:h<7?(7-h)/1.5:h>19?(h-19)/1.5:0};
+const SQ=new T.Quaternion;const dlN=()=>{const h=CNV.hr(save.tm);return h<5.5||h>20.5?1:h<7?(7-h)/1.5:h>19?(h-19)/1.5:0};
 // первые модели до старта, остальные следом
 const loadCars2=()=>Promise.all([...CLIST.slice(0,7),'quad',...(save?.who==PLAY.indexOf('daud')?['bike']:[])].map(k=>needCar(k).catch(()=>{}))).then(()=>{(async()=>{for(const k of[...CLIST.slice(7),'bike'])await needCar(k).catch(()=>{})})()});
