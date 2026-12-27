@@ -14,7 +14,7 @@ const FML={PAR:{daud:['alla','mahti'],umar:['alla','mahti'],amal:['marina','rusl
  PL:{'Молодец!':n=>`Молодец, ${n}!`,'Ничего не трогай!':n=>`${n}, ничего не трогай!`,'Чиним вместе':n=>`${n}, чиним вместе`,'Держи ленточку':n=>`${n}, держи ленточку`,'Поехали в школу':n=>`${n}, поехали в школу`,'Чуть позже':n=>`Чуть позже, ${n}`,'До встречи':n=>`Пока, ${n}!`,'Хорошего дня!':n=>`Пока, ${n}!`,'Пока':n=>`Пока, ${n}!`},
  // просьба ребёнка: отвезти домой
  R:null,done:{},
- can:n=>{const k=FML.key(n);return!!FML.PAR[k]&&!kidH()&&nal()&&room&&!room.home&&room.id!='school'&&!coop.guest&&!FML.R&&FML.done[k]!=dayN()},
+ can:n=>{const k=FML.key(n);return!n?.ph&&!!FML.PAR[k]&&!kidH()&&nal()&&room&&!room.home&&room.id!='school'&&!coop.guest&&!FML.R&&FML.done[k]!=dayN()},
  door:k=>doors.find(d=>d.room==(k=='amal'?'flat':'home')),
  take(L){FML.R={L};for(const m of npcs)if(L.includes(FML.key(m))&&m.g){m.g.visible=false;m.x=m.z=99;m.run=null}closeP();say(`${L.map(k=>FML.KN[k]).join(' и ')}: едем домой! Метка на карте`,2600)},
  end(){const L=FML.R.L;FML.R=null;for(const k of L)FML.done[k]=dayN();save.xp+=20*L.length;coin();put();const a=FML.me(),p=L.find(k=>FML.par(k,a)),t=p?`Спасибо, ${FML.ma(a).toLowerCase()}!`:'Спасибо, что подвезли!';say(`Дома! ${t} +${20*L.length} опыта`,3200);voice(t,0,1,L[0])},
@@ -23,7 +23,7 @@ const FML={PAR:{daud:['alla','mahti'],umar:['alla','mahti'],amal:['marina','rusl
  go(d){const f=()=>veil('Едем домой…',()=>{if(room)leaveNow();if(drive)out();Object.assign(me,{x:d.x,z:d.z+2.4,h:PI,v:0});cy=PI}).then(closeP);if(hand)return say2('Сначала положи декор.');if(!kidH())save.cash-=300;put();return f()}};
 talk=(f=>(n,t,o)=>{const a=FML.me(),b=FML.key(n),first=mode!='talk';
  if(FML.par(a,b)){t=FML.toKid(t,a);o=o?.map(q=>[FML.toPar(q[0],b),...q.slice(1)])}
- else if(FML.par(b,a)){t=FML.toKid(t,b);if(first){const m=FML.ma(a);t=/^(Привет|О, привет)/.test(t)?t.replace(/^(О, )?[Пп]ривет[!.]?/,`Привет, ${m.toLowerCase()}!`):`${m}! ${t}`}o=o?.map(q=>[FML.PL[q[0]]?.(FML.KN[b])||q[0],...q.slice(1)])}
+ else if(FML.par(b,a)){if(first){const m=FML.ma(a);t=/^(Привет|О, привет)/.test(t)?t.replace(/^(О, )?[Пп]ривет[!.]?/,`Привет, ${m.toLowerCase()}!`):`${m}! ${t}`}o=o?.map(q=>[FML.PL[q[0]]?.(FML.KN[b])||q[0],...q.slice(1)])}
  if(first&&o&&FML.can(n)){o=[...o];o.splice(Math.max(o.length-1,0),0,['Подвезти домой',()=>f(n,`Ура, домой! ${FML.par(b,a)?'Я уже бегу к машине.':'Спасибо! Я уже бегу к машине.'}`,[['Поехали!',()=>FML.take([b]),'main'],['Чуть позже',null]])]);if(save.tm>13&&R()<.4)t=`${FML.par(b,a)?FML.ma(a)+'! ':''}Подвезёшь меня домой?`}
  return f(n,t,o)})(talk);
 CHT.sub=(f=>function(n,t,v){const a=FML.me(),b=FML.key(n);if(FML.par(a,b)&&CHT.ask?.n==n)t=FML.toKid(t,a);else if(FML.par(b,a)&&CHT.ask?.n==n)t=`${FML.ma(a)}! ${t}`;return f.call(CHT,n,t,v)})(CHT.sub);
