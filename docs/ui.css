@@ -59,3 +59,16 @@ body{color:var(--tx)}
 @media(max-height:480px){#ov.dlg{background:linear-gradient(#0e101300 34%,#0e1013a0 54%,#0e1013f0 72%)}}#toy{font-size:12px}
 @media(min-height:481px){#ov.dlg{background:linear-gradient(#0e101300 34%,#0e1013b8 58%,#0e1013f0 80%)}}
 #st em{font:italic 700 25px/1 'Golos Text',sans-serif!important;color:#fff!important;letter-spacing:-.02em;margin:7px 0 2px!important;padding-bottom:4px;border-bottom:2px solid var(--red);transform:skewX(-6deg)}#st em small{font:italic 500 11px 'Golos Text',sans-serif;opacity:.75;margin-left:4px;letter-spacing:0}
+
+/* снежная битва */
+#sbv{position:absolute;inset:0;opacity:0;transition:opacity .15s;background:radial-gradient(ellipse at center,#ffffff00 42%,#dfeaffb0 78%,#fffffff2)}
+#sba,#sbh,#sbz,#sbf,#sbx{display:none}
+body.sb #sba,body.sb #sbh,body.sb #sbz,body.sb #sbf{display:block}
+body.sb :is(#cash,#st,#goal,#ord,#hlp,#crw,#rid,#hit_,#toy,#phn,#bag,#wnt,#keys,#street){display:none!important}
+#sba{position:absolute;right:14px;top:12px;text-align:right;font:500 30px/1 'Golos Text',sans-serif;font-variant-numeric:tabular-nums}#sba small{display:block;font-size:13px;color:var(--gold);margin-top:5px}
+#sbh{position:absolute;left:12px;top:146px;width:124px;background:#0f1216a6;border-radius:3px;padding:6px 8px 7px}#sbh b{display:block;font-weight:500;font-size:14px;line-height:1.45}#sbh i{display:block;height:5px;margin:2px 0 4px;background:#ffffff26}#sbh u{display:block;height:100%}#sbh:empty,#sbh b:empty{display:none!important}
+#sbz{position:absolute;left:150px;right:90px;top:14px}#sbz b{display:inline-block;font-weight:500;font-size:14px;background:#0f1216c4;border-radius:3px;padding:7px 11px;border-left:2px solid #cfe0ff}#sbz .r{border-color:#e5645d;background:#5a1a1acc}
+#sbf{position:absolute;right:14px;top:106px;text-align:right;font-size:13px}#sbf p{margin:0 0 4px}#sbf b{font-weight:500;color:var(--gold)}
+body.sb #sbx.o,body.sb #sbx.t,body.sb #sbx.h{display:block}#sbx{position:absolute;left:50%;top:44%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#ffffffb0;box-shadow:0 0 3px #000}#sbx.t{background:#ffd24a}#sbx.h{width:18px;height:18px;margin:-9px;background:none;border:3px solid #fff}
+#sbm{border-radius:3px;background:#12151a99;color:var(--tx);box-shadow:inset 0 0 0 1px var(--gold);margin-top:10px;font:500 15px 'Golos Text',sans-serif;min-height:46px}
+@media(max-height:480px){#sbz{left:26%;right:26%;top:10px;text-align:center}#sbf{top:104px}#sbm{margin-top:8px}}
